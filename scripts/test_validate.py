@@ -23,7 +23,7 @@ class ValidationTests(unittest.TestCase):
         shutil.copyfile(SOURCE / "scripts/validate.py", self.root / "scripts/validate.py")
         brand = self.root / "assets/brand"
         brand.mkdir(parents=True)
-        for name in ["avatar.png", "social-preview.png"]:
+        for name in ["avatar.png", "social-preview.png", "banner.png", "banner.gif"]:
             shutil.copyfile(SOURCE / "assets/brand" / name, brand / name)
         (self.root / "README.md").write_text("# Profile\n")
         self.git("init", "-b", "main")
@@ -75,6 +75,22 @@ class ValidationTests(unittest.TestCase):
         result = self.validate()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("trailing whitespace", result.stdout + result.stderr)
+
+    def test_resized_banner_fails(self):
+        banner = self.root / "assets/brand/banner.gif"
+        data = bytearray(banner.read_bytes())
+        data[6:10] = (800).to_bytes(2, "little") + (444).to_bytes(2, "little")
+        banner.write_bytes(data)
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("banner.gif: expected (1600, 888), found (800, 444)", result.stderr)
+
+    def test_oversized_banner_fails(self):
+        banner = self.root / "assets/brand/banner.gif"
+        banner.write_bytes(banner.read_bytes() + bytes(3_000_000))
+        result = self.validate()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("banner.gif: exceeds the 3 MB asset budget", result.stderr)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Check the profile's local links, SVGs, and sharing-image exports."""
+"""Check the profile's local links, SVGs, and brand image exports."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -11,6 +11,14 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Expected dimensions and size budget in megabytes for each exported image.
+IMAGES = {
+    "avatar.png": ((960, 960), 1),
+    "banner.gif": ((1600, 888), 3),
+    "banner.png": ((1600, 888), 1),
+    "social-preview.png": ((1280, 640), 1),
+}
+
 
 class ImageLinks(HTMLParser):
     def __init__(self):
@@ -21,6 +29,15 @@ class ImageLinks(HTMLParser):
         for name, value in attrs:
             if value and name in {"src", "srcset", "href"}:
                 self.paths.append(value)
+
+
+def image_dimensions(path):
+    header = path.read_bytes()[:24]
+    if path.suffix == ".gif" and header[:6] == b"GIF89a" and len(header) == 24:
+        return struct.unpack("<HH", header[6:10])
+    if path.suffix == ".png" and header[:8] == b"\x89PNG\r\n\x1a\n" and len(header) == 24:
+        return struct.unpack(">II", header[16:24])
+    raise ValueError(f"{path.name}: invalid image header")
 
 
 def validate():
@@ -51,16 +68,14 @@ def validate():
                 if key.endswith("href") and not value.startswith(("data:", "#")):
                     raise ValueError(f"{path.name}: external SVG dependency")
 
-    for name, expected in {"avatar.png": (1024, 1024), "social-preview.png": (1200, 630)}.items():
-        data = (brand / name).read_bytes()
-        if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 24:
-            raise ValueError(f"{name}: invalid PNG header")
-        dimensions = struct.unpack(">II", data[16:24])
+    for name, (expected, megabytes) in IMAGES.items():
+        path = brand / name
+        dimensions = image_dimensions(path)
         if dimensions != expected:
             raise ValueError(f"{name}: expected {expected}, found {dimensions}")
-    if (brand / "social-preview.png").stat().st_size > 1_000_000:
-        raise ValueError("Social preview exceeds the 1 MB asset budget")
-    print("PASS: profile links, self-contained SVGs, PNG dimensions, and preview budget")
+        if path.stat().st_size > megabytes * 1_000_000:
+            raise ValueError(f"{name}: exceeds the {megabytes} MB asset budget")
+    print("PASS: profile links, self-contained SVGs, image dimensions, and size budgets")
 
 
 if __name__ == "__main__":

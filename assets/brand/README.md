@@ -1,55 +1,77 @@
-# Transmute Games logo
+# Transmute Games brand
 
-The Games identity preserves the original circular transmutation emblem,
-controller, downward arrow, and angular Transmute Games lettering. Its colors
-follow Transmute Core: sage (`#526447`), pale sage (`#b7c9a0`), and paper
-(`#f7f7f2`) on forest charcoal (`#101b18`).
+The logo is a potion flask with a whole moonlit world inside: something small
+that turns into a place you can play. The banner tells the same story. A hero in
+a wizard hat drops a block into a cauldron, and the land becomes another game's.
 
-- [Logo PNG](logo.png): the recolored original Games identity on forest charcoal.
-- [Avatar PNG](avatar.png): 1024 × 1024 export for the GitHub organization avatar.
-- [Core mark SVG](core-mark.svg): the unchanged engine mark for Core project links.
-- [Social preview PNG](social-preview.png): 1200 × 630 sharing card.
-- [Social preview SVG](social-preview.svg): self-contained composition with
-  outlined text and embedded artwork.
-- [Social background](social-background.png): artwork without text.
-- [Minicraft logo](minicraft.webp): the project logo used in the profile table.
+- [Avatar](avatar.png): the flask on a night sky, 960 × 960, for the GitHub
+  organization avatar.
+- [Logo with name](logo.png): the flask beside the name, on a clear background.
+- [Banner](banner.gif): the animated profile header, 1600 × 888.
+- [Still banner](banner.png): one frame, shown to people who ask for reduced motion.
+- [Social preview](social-preview.png): the 1280 × 640 sharing card.
 
-Keep the colors and proportions intact, including the dark background, and give
-the logo clear space. The Games logo is raster artwork; the Core mark is vector.
+## Style
 
-The social card uses a dark forest background and an isometric pixel-art world
-with tiled terraces, trees, and a stepped stone arch. The headline reads
-**Make room for play.**, supported by **Tools for making 2D pixel games.**
-Its compact signature reads **transmute / games**, connecting the card with Core's
-signature. The serif accent is outlined Georgia Italic; recipients do not need
-the font installed. The background export uses nearest-neighbor scaling to
-preserve its pixel edges.
+Everything follows Transmute Core's own banner: a dithered night sky, soft hills,
+grass-topped ledges and dark outlines. Draw on a small pixel grid and enlarge by
+whole numbers, so that every pixel stays square.
 
-The technology row shows Java, Python, JavaScript, TypeScript, and C in pale
-sage. Java is the reference engine; the other languages implement the shared
-headless authoring subset. The row does not imply full engine feature parity.
+| Color | Hex | Use |
+| :--- | :--- | :--- |
+| Ink | `#141D18` | Outlines |
+| Night | `#16251C` | Top of the sky |
+| Moss | `#647554` | Ledges |
+| Leaf | `#8FBF6A` | The hero's coat and the foot of the name |
+| Sage | `#C6D1AF` | The hero's face and the middle of the name |
+| Cream | `#F3EFD0` | The moon and the top of the name |
+
+Snow and desert are the same scene in blue and amber. Keep the logo's proportions
+and leave clear space around it.
+
+## Redraw the images
+
+Python draws every image from [`source/`](source/build.py). It needs
+[uv](https://docs.astral.sh/uv/) and ffmpeg, plus checkouts of Transmute Core and
+Minicraft for the footage in the window:
+
+```bash
+uv run --with pillow==12.0.0 python assets/brand/source/build.py \
+  --core-banner ../transmute-core/assets/banner.gif \
+  --minicraft-banner ../minicraft/brand/banner.gif
+```
 
 ## Sources
 
-The Games logo was recolored and enlarged with OpenAI image generation on
-2026-11-27 from the owner's supplied original Transmute Games logo.
-The separate Core mark and shared palette come from [Transmute Core's logo](https://github.com/transmute-games/transmute-core/blob/62b336ba539ae263652dfea0744d26dbe55dfa96/assets/logo.svg).
-The DM Sans lettering uses Core's bundled `website/public/fonts/dm-sans.woff2`;
-its [SIL Open Font License](DM-Sans-LICENSE.txt) is retained here.
-The Core sources were inspected at revision `62b336ba539ae263652dfea0744d26dbe55dfa96`.
-The Minicraft logo is copied unchanged from Core's
-[`website/public/minicraft-logo.webp`](https://github.com/transmute-games/transmute-core/blob/62b336ba539ae263652dfea0744d26dbe55dfa96/website/public/minicraft-logo.webp).
-The pixel-world artwork was reworked with OpenAI image generation on
-2026-11-27 from the earlier sculptural-world composition, at the owner's request
-for a more pixelated treatment. It is illustrative artwork, not an engine screenshot.
+The hero, trees, ground tiles, sky and small lettering are adapted from Transmute
+Core's [`assets/banner/`](https://github.com/transmute-games/transmute-core/tree/49500b48effa32c4af0e5cbdbbefec399fdc934d/assets/banner)
+at revision `49500b48effa32c4af0e5cbdbbefec399fdc934d`.
+The wizard hat, flask, cauldron, large lettering and scenes were drawn for this
+repository in code.
 
-Technology icons come from [Devicon](https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons)
-at revision `32fe1d3b3f36ad11f90ab94f7db59738139c2bf6`. The source SVGs are retained
-unchanged in `technology/`; the social card recolors their fills to pale sage.
-See the retained [Devicon license](technology/LICENSE). Technology names and logos
-belong to their respective owners.
+The window shows real footage, cropped from
+[Transmute Core's banner](https://github.com/transmute-games/transmute-core/blob/49500b48effa32c4af0e5cbdbbefec399fdc934d/assets/banner.gif)
+at the same revision and [Minicraft's banner](https://github.com/transmute-games/minicraft/blob/913163fb2509989f7728f6fa2b13e617fef6f14b/brand/banner.gif)
+at revision `913163fb2509989f7728f6fa2b13e617fef6f14b`.
+The new-game clip is Core's platformer template at half speed.
 
-Updating the GitHub organization avatar requires uploading `avatar.png` in the
+## Upload to GitHub
+
+Updating the organization avatar requires uploading `avatar.png` in the
 organization's profile settings. Committing these files does not change it.
 Upload `social-preview.png` to the social preview setting of each selected
 repository; adding it here does not configure sharing previews automatically.
+
+## Earlier artwork
+
+These files belong to the previous identity. The profile no longer uses them.
+
+- [Earlier social card](social-preview.svg) and its [background](social-background.png).
+  OpenAI image generation reworked the background on 2026-11-27. The outlined
+  lettering uses DM Sans under its [SIL Open Font License](DM-Sans-LICENSE.txt).
+- [Core mark](core-mark.svg), from [Transmute Core's logo](https://github.com/transmute-games/transmute-core/blob/62b336ba539ae263652dfea0744d26dbe55dfa96/assets/logo.svg).
+- [Minicraft logo](minicraft.webp), copied from Core's
+  [`website/public/minicraft-logo.webp`](https://github.com/transmute-games/transmute-core/blob/62b336ba539ae263652dfea0744d26dbe55dfa96/website/public/minicraft-logo.webp).
+- Technology icons in `technology/`, unchanged from [Devicon](https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons)
+  under its retained [license](technology/LICENSE). Technology names and logos
+  belong to their respective owners.

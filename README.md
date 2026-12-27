@@ -3,11 +3,9 @@
 This repository holds the [Transmute Games organization profile](https://github.com/transmute-games)
 and its approved brand assets.
 
-- [Profile](profile/README.md): the public introduction, project table, and links.
-- [Brand assets](assets/brand/README.md): logos, avatar, social preview, and provenance.
-
-The profile follows the structure of Cinderwood Labs’ organization profile,
-with Transmute Games’ own artwork, projects, and copy.
+- [Profile](profile/README.md): the banner, projects, and first steps.
+- [Brand assets](assets/brand/README.md): logo, avatar, banner, social preview, their
+  drawing source, and provenance.
 
 Changes to `profile/README.md` appear on the organization overview after merging
 into `main`. Keep its image paths relative to `profile/`.
@@ -18,7 +16,7 @@ uploads. See the brand notes for the files to use.
 ## Verify changes
 
 Run `flox activate -- python3 scripts/validate.py` to check local links, SVG
-dependencies, sharing-image dimensions, and the preview's file-size budget.
+dependencies, and the dimensions and file sizes of the brand images.
 The whitespace check covers both committed changes against `origin/main` and
 local edits. Fetch `origin/main` before verifying a new change. Run the focused
 regressions with `flox activate -- python3 -B -m unittest discover -s scripts`.
